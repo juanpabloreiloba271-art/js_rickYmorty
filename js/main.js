@@ -1,9 +1,11 @@
 //Importo funciones de api.js y ui.js
 
 import { obtenerPersonajes } from "./api.js";
-import { mostrarMensaje, mostrarPersonajes } from "./ui.js";
+import { mostrarMensaje, mostrarPersonajes,getFavoritos } from "./ui.js";
 
 const buscador = document.querySelector("#buscador")
+const btnFavoritos = document.querySelector("#btnFavoritos");
+const btnTodos = document.querySelector("#btnTodos");
 
 //Array donde se almacena los personajes
 
@@ -28,8 +30,8 @@ const cargarPersonajes = async () => {
 
 
 //Filtrar personajes
-buscador.addEventListener("input", () => {
-    const texto = buscador.value.toLowerCase()
+  buscador.addEventListener("input",() => {
+const texto = buscador.value.toLowerCase()
 
     const personajesFiltrados = personajes.filter((personaje) => {
         return personaje.name.toLowerCase().includes(texto);
@@ -38,3 +40,14 @@ buscador.addEventListener("input", () => {
 })
 
 cargarPersonajes()
+btnFavoritos.addEventListener("click",() => {
+    const favoritos = getFavoritos();
+    const soloFavoritos = personajes.filter((p) => favoritos.includes(p.id));
+mostrarPersonajes(soloFavoritos);
+mostrarMensaje(`Tenes ${soloFavoritos.length} favoritos`);
+});
+
+btnTodos.addEventListener("click", () => {
+mostrarPersonajes(personajes);
+mostrarMensaje(`Mostrando ${personajes.length} personajes`);
+});

@@ -1,6 +1,23 @@
 const mensaje = document.querySelector("#mensaje")
 const contenedor = document.querySelector("#contenedor-personajes")
 
+export function getFavoritos() {
+    return JSON.parse(localStorage.getItem("favoritos")) || [];
+    
+}
+function esFavorito(id) { 
+    return getFavoritos().includes(id);
+    
+}
+function toggleFavorito(id) {
+    let favs = getFavoritos();
+    if (favs.includes(id)) {
+        favs = favs.filter(f => f !== id);
+    } else {
+        favs.push(id);
+    }
+    localStorage.setItem("favoritos", JSON.stringify(favs));
+}
 //jfuncion para mostrar un mensaje 
 
 export const mostrarMensaje = (texto) => {
@@ -31,9 +48,16 @@ export const mostrarPersonajes = (personajes) => {
         const especie = document.createElement("p")
         especie.textContent = `Especie: ${personaje.species}`
 
+        const btnFav = document.createElement("button");
+        btnFav.textContent = esFavorito(personaje.id) ?"⭐":"☆";
+        btnFav.addEventListener("click", () => {
+            toggleFavorito(personaje.id);
+            btnFav.textContent = esFavorito(personaje.id) ? "⭐":"☆";
+        })
         informacion.appendChild(nombre)
         informacion.appendChild(estado)
         informacion.appendChild(especie)
+        informacion.appendChild(btnFav)
 
         tarjeta.appendChild(imagen)
         tarjeta.appendChild(informacion)
